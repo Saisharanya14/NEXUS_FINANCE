@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #f4f6fb;
+    --bg-secondary: #ffffff;
+    --bg-elevated: rgba(255, 255, 255, 0.88);
+    --border-subtle: rgba(15, 23, 42, 0.09);
+    --border-strong: rgba(15, 23, 42, 0.16);
+    --text-primary: #0a1020;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --grid-line: rgba(15, 23, 42, 0.07);
+    --surface-hover: rgba(15, 23, 42, 0.035);
+    --scrollbar-track: #eef2f7;
+    --scrollbar-thumb: #cbd5e1;
+  }
+
+  .dark {
+    --bg-primary: #070b18;
+    --bg-secondary: #0d1426;
+    --bg-elevated: rgba(13, 20, 38, 0.78);
+    --border-subtle: rgba(148, 163, 184, 0.12);
+    --border-strong: rgba(148, 163, 184, 0.22);
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --grid-line: rgba(148, 163, 184, 0.09);
+    --surface-hover: rgba(255, 255, 255, 0.04);
+    --scrollbar-track: #070b18;
+    --scrollbar-thumb: #1e2a47;
+  }
+
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.nexus-panel {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.dark .nexus-panel {
+  background: linear-gradient(180deg, rgba(16, 25, 48, 0.72) 0%, rgba(11, 17, 32, 0.78) 100%);
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.045) inset, 0 18px 40px -24px rgba(0, 0, 0, 0.75);
+}
+
+.light-panel,
+html:not(.dark) .nexus-panel {
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 30px -18px rgba(15, 23, 42, 0.12);
+}
+
+.nexus-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+html:not(.dark) .nexus-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Custom restrained scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Subtle architectural skeleton shimmer */
+@keyframes nexusShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.nexus-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(148, 163, 184, 0.07) 25%,
+    rgba(148, 163, 184, 0.15) 50%,
+    rgba(148, 163, 184, 0.07) 75%
+  );
+  background-size: 200% 100%;
+  animation: nexusShimmer 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nexus-skeleton {
+    animation: none;
+  }
+}
+
+/* Clean printable executive report rules */
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  html,
+  body,
+  main {
+    background: #ffffff !important;
+    color: #0a1020 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+  .nexus-panel {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    color: #0a1020 !important;
+  }
+  .print-text-dark {
+    color: #0a1020 !important;
+  }
+}
